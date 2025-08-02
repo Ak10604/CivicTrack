@@ -1,0 +1,111 @@
+{% extends "layout.html" %}
+
+{% block title %}Problems in Our World{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h2>Empowering Citizens, Building Better Communities</h2>
+        <p>Report local civic issues like potholes, garbage, and broken streetlights. Track their status and contribute to a cleaner, safer neighborhood.</p>
+        {% if current_username and current_role == 'local' %}
+            <a href="{{ url_for('report_issue') }}" class="button" style="margin-top: 20px;">Report a New Issue</a>
+        {% elif not current_username %}
+            <a href="{{ url_for('login') }}" class="button" style="margin-top: 20px;">Login to Report Issues</a>
+        {% endif %}
+    </div>
+
+    <div style="display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
+        <div style="flex: 2; min-width: 300px; background: #e9f5ff; padding: 20px; border-radius: 8px; box-shadow: inset 0 0 5px rgba(0,0,0,0.05);">
+            <h3>Filter Issues</h3>
+            <form action="{{ url_for('problems_feed') }}" method="get" style="display: flex; flex-wrap: wrap; gap: 15px;">
+                <div class="form-group" style="flex: 1 1 200px;">
+                    <label for="status">Status:</label>
+                    <select id="status" name="status" class="form-control">
+                        <option value="All" {% if selected_status == 'All' %}selected{% endif %}>All</option>
+                        <option value="Reported" {% if selected_status == 'Reported' %}selected{% endif %}>Reported</option>
+                        <option value="In Progress" {% if selected_status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                        <option value="Resolved" {% if selected_status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex: 1 1 200px;">
+                    <label for="category">Category:</label>
+                    <select id="category" name="category" class="form-control">
+                        <option value="All" {% if selected_category == 'All' %}selected{% endif %}>All</option>
+                        <option value="Roads" {% if selected_category == 'Roads' %}selected{% endif %}>Roads</option>
+                        <option value="Lighting">Lighting (e.g., Broken Streetlight)</option>
+                        <option value="Water">Water (e.g., Water Leak)</option>
+                        <option value="Waste">Waste (e.g., Garbage Dump)</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex: 1 1 200px;">
+                    <label for="location">Location:</label>
+                    <select id="location" name="location" class="form-control">
+                        <option value="All" {% if selected_location == 'All' %}selected{% endif %}>All</option>
+                        {% for city in indian_cities %}
+                            <option value="{{ city }}" {% if selected_location == city %}selected{% endif %}>{{ city }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div style="flex: 1 1 100%; text-align: right;">
+                    <button type="submit" class="button">Apply Filters</button>
+                </div>
+            </form>
+        </div>
+        <div style="flex: 1; min-width: 250px; background: #e0ffe0; padding: 20px; border-radius: 8px; box-shadow: inset 0 0 5px rgba(0,0,0,0.05);">
+            <h3>Problems Overview</h3>
+            <div style="margin-bottom: 15px;">
+                <p style="font-size: 24px; font-weight: bold; color: #007bff; margin-bottom: 5px;">
+                    {{ total_issues_count }} Total Issues
+                </p>
+                <p style="font-size: 14px; color: #666;">
+                    (Across all locations)
+                </p>
+            </div>
+            <div>
+                <p style="font-size: 24px; font-weight: bold; color: #28a745; margin-bottom: 5px;">
+                    {{ problems_near_me_count }} Issues Near Me
+                </p>
+                <p style="font-size: 14px; color: #666;">
+                    (Conceptual count for {{ user_conceptual_location if user_conceptual_location else 'your area' }})
+                </p>
+            </div>
+            {% if not current_username %}
+                <p style="font-size: 16px; color: #666; margin-top: 15px;">
+                    Login to see problems near your conceptual location.
+                </p>
+            {% endif %}
+        </div>
+    </div>
+
+    <h2 style="color: #0056b3; margin-bottom: 20px;">All Problems in Our World (Scrollable Feed)</h2>
+    {% if issues %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px;"> {# Slightly larger min-width and gap #}
+            {% for issue in issues %}
+                <div style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 10px; padding: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.2s ease-in-out; display: flex; flex-direction: column;"> {# Enhanced card styling #}
+                    <img src="{{ issue.image_url }}" alt="Image for {{ issue.title }}" style="width: 100%; height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;"> {# Larger image height #}
+                    <h3 style="margin-top: 0; color: #007bff; font-size: 22px;">{{ issue.title }}</h3> {# Larger title #}
+                    <p style="flex-grow: 1;"><strong>Category:</strong> {{ issue.category }}</p>
+                    <p><strong>Location:</strong> {{ issue.location }}</p>
+                    <p><strong>Status:</strong> <span style="font-weight: bold; color: {% if issue.status == 'Resolved' %}green{% elif issue.status == 'In Progress' %}orange{% else %}#007bff{% endif %};">{{ issue.status }}</span></p>
+                    <p style="font-size: 14px; color: #777;">Reported by: {{ issue.reporter }} on {{ issue.reported_date.split(' ')[0] }}</p>
+                    {% if issue.status != 'Resolved' %}
+                        <p style="font-size: 14px; color: #d9534f; font-weight: bold;">Still not solved: {{ issue.time_ago }}</p>
+                    {% else %}
+                        <p style="font-size: 14px; color: #28a745; font-weight: bold;">Resolved!</p>
+                    {% endif %}
+                    <a href="{{ url_for('view_issue', issue_id=issue.id) }}" class="button secondary" style="margin-top: 15px; align-self: flex-start;">View Details & Comments</a> {# Button alignment #}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="text-align: center; padding: 30px; border: 1px dashed #ccc; border-radius: 8px; color: #777;">No issues reported yet. Be the first to report one!</p>
+    {% endif %}
+
+    <h2 style="color: #0056b3; margin-top: 40px; margin-bottom: 20px;">Map of India (Conceptual Location Selection)</h2>
+    <div style="text-align: center; background-color: #e9e9e9; padding: 20px; border-radius: 8px;">
+        <img src="/placeholder.svg?width=800&height=500" alt="Map of India with Civic Issues" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 5px;">
+        <p style="font-size: 14px; color: #666; margin-top: 10px;">
+            (This is a static placeholder image. An interactive map with real-time pins and click-to-select functionality requires JavaScript and a mapping API. For location selection, please use the dropdown filter above or the dropdown on the 'Report Issue' page.)
+        </p>
+    </div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block title %}Report Issue{% endblock %}
+
+{% block content %}
+    <h2 style="color: #0056b3; margin-bottom: 20px;">Report a New Civic Issue</h2>
+    <form action="{{ url_for('report_issue') }}" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="title">Issue Title:</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="category">Category:</label>
+            <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="Roads">Roads (e.g., Pothole)</option>
+                <option value="Lighting">Lighting (e.g., Broken Streetlight)</option>
+                <option value="Water">Water (e.g., Water Leak)</option>
+                <option value="Waste">Waste (e.g., Garbage Dump)</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="location">Location (Select from Map/City):</label>
+            <select id="location" name="location" required>
+                <option value="">Select a city/region</option>
+                {% for city in indian_cities %}
+                    <option value="{{ city }}">{{ city }}</option>
+                {% endfor %}
+            </select>
+            <small style="display: block; margin-top: 5px; color: #666;">
+                (This dropdown simulates selecting a location on a map. For precise coordinates, JavaScript would be needed.)
+            </small>
+        </div>
+        <div class="form-group">
+            <label for="photos">Photos (up to 5):</label>
+            <input type="file" id="photos" name="photos" multiple accept="image/*">
+            <small style="display: block; margin-top: 5px; color: #666;">Note: Actual photo upload handling requires more advanced Flask setup and storage. A placeholder image will be used.</small>
+        </div>
+        <button type="submit" class="button">Submit Report</button>
+    </form>
+    <a href="{{ url_for('problems_feed') }}" class="button secondary" style="margin-top: 20px;">Back to Issues List</a>
+{% endblock %}
