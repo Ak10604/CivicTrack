@@ -1,3 +1,7 @@
+# Project: CivicTrack — Made by Ayush Kaushik (https://github.com/Ak10604)
+# Copyright (c) 2025 Ayush Kaushik. All Rights Reserved.
+# Unauthorized copying, reuse, or redistribution without permission is prohibited.
+
 from flask import Flask, render_template, request, redirect, url_for, session, flash, g
 import db # Import our database module
 import datetime
@@ -277,4 +281,5 @@ def add_progress_update_route(issue_id):
 # 3. Then, run `flask run` from your terminal in the project directory.
 # 4. Open your browser and go to `http://127.0.0.1:5000/`
 if __name__ == '__main__':
+    print("CivicTrack | Made by Ayush Kaushik (https://github.com/Ak10604) - All Rights Reserved")
     app.run(debug=True)

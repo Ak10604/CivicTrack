@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Ayush Kaushik (https://github.com/Ak10604)">
+    <meta name="copyright" content="Copyright (c) 2025 Ayush Kaushik. All Rights Reserved.">
+    <!-- Project: CivicTrack | Made by Ayush Kaushik (https://github.com/Ak10604) | All Rights Reserved -->
     <title>CivicTrack - {% block title %}{% endblock %}</title>
     <style>
         body {
@@ -142,6 +145,25 @@
         .footer p {
             margin: 0;
         }
+        .ak-watermark {
+            position: fixed;
+            bottom: 12px;
+            right: 12px;
+            z-index: 9999;
+            background: rgba(0, 48, 102, 0.88);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.2px;
+        }
+        .ak-watermark:hover {
+            background: rgba(0, 86, 179, 0.96);
+        }
     </style>
 </head>
 <body>
@@ -174,7 +196,9 @@
     </div>
 
     <footer class="footer">
-        <p>&copy; 2023 CivicTrack. All rights reserved.</p>
+        <p>&copy; 2025 CivicTrack &mdash; Project Made by <a href="https://github.com/Ak10604" target="_blank" rel="noopener noreferrer" style="color: #a0d0ff; text-decoration: none; font-weight: 600;">Ayush Kaushik</a>. All rights reserved.</p>
     </footer>
+
+    <a class="ak-watermark" href="https://github.com/Ak10604" target="_blank" rel="noopener noreferrer" title="Project Made by Ayush Kaushik - All Rights Reserved">Made by Ayush Kaushik &bull; Ak10604</a>
 </body>
 </html>

@@ -1,3 +1,7 @@
+# Project: CivicTrack — Made by Ayush Kaushik (https://github.com/Ak10604)
+# Copyright (c) 2025 Ayush Kaushik. All Rights Reserved.
+# Unauthorized copying, reuse, or redistribution without permission is prohibited.
+
 import sqlite3
 import datetime
 
